@@ -4,46 +4,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Chance de Noël | CULTIVONS L'AMOUR</title>
+<title>LA CHANCE DE NOËL | CULTIVONS L'AMOUR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px 14px;min-height:100vh;
+ margin:0;padding:18px 12px;min-height:100vh;
  font-family:Arial,sans-serif;color:white;text-align:center;
  background:linear-gradient(145deg,#071c13,#12623a,#071c13);
 }
 main{
- max-width:440px;margin:15px auto;padding:25px 20px;
+ max-width:480px;margin:10px auto;padding:23px 18px;
  background:#ffffff12;border:2px solid #d9b65a;
  border-radius:22px;box-shadow:0 10px 35px #0006;
 }
-.tree{font-size:55px}
-h1{color:#ffdc82;font-size:29px}
+.brand{
+ font-size:clamp(27px,7vw,38px);
+ color:#ffdc82;font-weight:900;
+ line-height:1.2;margin:12px 0;
+ text-shadow:0 2px 10px #0008;
+}
+.tree{font-size:45px}
+h1{color:#ffdc82;font-size:27px}
+h2{color:#ffe18a}
 .subtitle{line-height:1.6}
 .prize{font-size:32px;color:#ffe18a;font-weight:bold}
-.gift{font-size:70px;margin:15px}
+.gift{font-size:65px;margin:12px}
 input{
  width:100%;padding:15px;margin:9px 0;
  border:1px solid #ddd;border-radius:10px;font-size:16px;
 }
 button{
- width:100%;padding:16px;border:0;border-radius:12px;
+ width:100%;padding:15px;border:0;border-radius:12px;
  background:#e9bd55;color:#281b05;font-weight:bold;
- font-size:17px;margin-top:12px;cursor:pointer;
+ font-size:16px;margin-top:12px;cursor:pointer;
 }
 button:disabled{opacity:.5}
 #message{margin-top:18px;line-height:1.6;font-weight:bold}
 .small{font-size:13px;color:#ddd;line-height:1.6}
 hr{border:1px solid #ffffff30;margin:22px 0}
+.question{
+ text-align:left;background:#ffffff12;
+ padding:14px;margin:13px 0;border-radius:12px;
+ border:1px solid #ffffff25;
+}
+.question p{font-weight:bold;line-height:1.5}
+.option{
+ display:flex;align-items:center;gap:9px;
+ padding:9px 5px;line-height:1.4;cursor:pointer;
+}
+.option input{width:auto;margin:0;accent-color:#e9bd55}
+.hidden{display:none}
+#countdown{font-size:23px;color:#ffe18a;font-weight:bold}
+#result{line-height:1.8}
 </style>
 </head>
-
 <body>
+
 <main>
+
 <div class="tree">🎄✨🎄</div>
 
-<h1>LA CHANCE DE NOËL</h1>
+<div class="brand">CULTIVONS L'AMOUR</div>
+
+<p style="color:#ffe18a;font-weight:bold">
+PRÉSENTE
+</p>
+
+<h1>🎄 LA CHANCE DE NOËL 🎄</h1>
 
 <p class="subtitle">
 Une surprise spéciale pour nos amis,
@@ -51,38 +79,72 @@ nos proches et toute la famille ❤️
 </p>
 
 <div class="gift">🎁</div>
-
 <div class="prize">2 GO INTERNET</div>
 <p>Valables pendant 48 heures !</p>
 
 <hr>
 
-<h3>🎅 TENTE TA CHANCE !</h3>
+<h2>⏰ COMPTE À REBOURS</h2>
+<div id="countdown">Chargement...</div>
+<p class="small">Tirage le 25 décembre 2026 à 12h00</p>
 
-<p>Inscris-toi pour participer au grand tirage de Noël.</p>
+<hr>
 
-<form id="gameForm">
+<section id="registration">
+<h2>🎅 INSCRIPTION</h2>
+<p>Inscris ton nom et ton numéro WhatsApp pour commencer le quiz.</p>
+
 <input id="nom" type="text"
-placeholder="Ton nom complet" required maxlength="80">
+placeholder="Ton nom complet" maxlength="80" required>
 
 <input id="whatsapp" type="tel"
-placeholder="Ton numéro WhatsApp" required maxlength="20">
+placeholder="Ton numéro WhatsApp" maxlength="20" required>
 
-<button id="submitBtn" type="submit">
-🎁 PARTICIPER AU TIRAGE
+<button id="startBtn" onclick="startQuiz()">
+🎮 COMMENCER LE QUIZ
 </button>
-</form>
+</section>
+
+<section id="quizSection" class="hidden">
+<hr>
+<h2>🎄 GRAND QUIZ DE NOËL</h2>
+<p class="small">
+10 questions. Choisis une seule réponse par question.
+Il faut obtenir au moins 7/10 pour être admissible au tirage.
+</p>
+
+<div id="questions"></div>
+
+<button id="finishBtn" onclick="finishQuiz()">
+VALIDER MES RÉPONSES
+</button>
+</section>
 
 <div id="message" role="status"></div>
+
+<section id="result" class="hidden">
+<hr>
+<h2>🏆 RÉSULTAT DU QUIZ</h2>
+<div id="score"></div>
+</section>
+
+<section>
+<hr>
+<h2>🏆 NOTRE GAGNANT</h2>
+<div id="winner">
+<p class="small">Le nom du gagnant sera affiché après le tirage.</p>
+</div>
+</section>
 
 <hr>
 
 <p class="small">
-🏆 Un seul gagnant sera choisi au hasard parmi les participants valides.
+🎁 Un seul gagnant sera choisi au hasard parmi
+les participants ayant obtenu au moins 7/10.
 </p>
 
 <p class="small">
-📅 Clôture : 25 décembre 2026 à 10h00.
+📅 Tirage : 25 décembre 2026 à 12h00.
 <br>📍 Heure de Lubumbashi.
 </p>
 
@@ -90,6 +152,7 @@ placeholder="Ton numéro WhatsApp" required maxlength="20">
 CULTIVONS L'AMOUR ❤️
 <br>AGISSONS MAINTENANT !
 </p>
+
 </main>
 
 <script>
@@ -100,74 +163,222 @@ const SUPABASE_KEY =
 "sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
 
 const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+SUPABASE_URL, SUPABASE_KEY
 );
 
-const form = document.getElementById("gameForm");
-const msg = document.getElementById("message");
-const btn = document.getElementById("submitBtn");
-
 const deadline =
-new Date("2026-12-25T10:00:00+02:00");
+new Date("2026-12-25T12:00:00+02:00");
 
-form.addEventListener("submit", async function(e){
- e.preventDefault();
+const questions = [
+{
+q:"En quelle date célèbre-t-on Noël ?",
+a:["25 décembre","1er janvier","14 février"]
+},
+{
+q:"Qui fut le premier président du groupe CULTIVONS L'AMOUR ?",
+a:["ISAAC BAHATI","CALVIN BASENGEZI","PASCALINE BAMPA","DR JUSTIN"]
+},
+{
+q:"Qui est né à Noël selon la tradition chrétienne ?",
+a:["Moïse","Jésus-Christ","Abraham"]
+},
+{
+q:"Quel est le slogan de CULTIVONS L'AMOUR ?",
+a:["Agissons maintenant","Vivre heureux","Tous pour soi"]
+},
+{
+q:"Quel est le prix à gagner dans ce jeu ?",
+a:["1 Go","2 Go","5 Go"]
+},
+{
+q:"Quel est l'objectif principal de CULTIVONS L'AMOUR ?",
+a:["Faire du commerce","Aider les personnes vulnérables","Organiser des voyages"]
+},
+{
+q:"Dans quelle ville CULTIVONS L'AMOUR a-t-il ses origines ?",
+a:["Lubumbashi","Bukavu","Kinshasa"]
+},
+{
+q:"Quel arbre est traditionnellement associé à Noël ?",
+a:["Le sapin","Le palmier","Le baobab"]
+},
+{
+q:"À qui CULTIVONS L'AMOUR apporte-t-il notamment son aide ?",
+a:["Aux orphelins et aux veuves","Aux touristes","Aux commerçants uniquement"]
+},
+{
+q:"Quel personnage apporte traditionnellement les cadeaux de Noël ?",
+a:["Le Père Noël","Le roi Salomon","Le facteur"]
+}
+];
 
- if(Date.now() >= deadline.getTime()){
-  msg.textContent =
-  "Les inscriptions sont clôturées. Joyeux Noël ! 🎄";
-  btn.disabled = true;
+let participantNom = "";
+let participantWhatsapp = "";
+let busy = false;
+
+function updateCountdown(){
+ const diff = deadline.getTime() - Date.now();
+ const el = document.getElementById("countdown");
+
+ if(diff <= 0){
+  el.textContent = "🎄 LE MOMENT DU TIRAGE EST ARRIVÉ !";
+  document.getElementById("startBtn").disabled = true;
+  document.getElementById("finishBtn").disabled = true;
+  document.getElementById("message").textContent =
+  "Les inscriptions sont clôturées.";
   return;
  }
 
- const nom =
+ const d = Math.floor(diff / 86400000);
+ const h = Math.floor(diff % 86400000 / 3600000);
+ const m = Math.floor(diff % 3600000 / 60000);
+ const s = Math.floor(diff % 60000 / 1000);
+
+ el.textContent = `${d}j ${h}h ${m}min ${s}s`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function startQuiz(){
+ if(Date.now() >= deadline.getTime()){
+  alert("Les inscriptions sont clôturées.");
+  return;
+ }
+
+ participantNom =
  document.getElementById("nom").value.trim();
 
- const whatsapp =
+ participantWhatsapp =
  document.getElementById("whatsapp").value.trim();
 
- if(nom.length < 2 || whatsapp.length < 8){
-  msg.textContent = "Vérifie tes informations.";
+ if(participantNom.length < 2 ||
+ participantWhatsapp.length < 8){
+  alert("Vérifie ton nom et ton numéro WhatsApp.");
   return;
  }
 
- btn.disabled = true;
- btn.textContent = "Inscription en cours...";
+ document.getElementById("registration").classList.add("hidden");
+ document.getElementById("quizSection").classList.remove("hidden");
 
- try{
-  const {error} = await db
-   .from("noel_participants")
-   .insert([{nom,whatsapp}]);
+ const container = document.getElementById("questions");
 
-  if(error){
-   if(error.code === "23505"){
-    msg.textContent =
-    "Ce numéro a déjà participé. Une seule participation est autorisée.";
-   }else{
-    msg.textContent =
-    "Erreur d'inscription. Réessaie plus tard.";
-   }
+ container.innerHTML = questions.map((q,i)=>`
+ <div class="question">
+  <p>Question ${i+1} : ${q.q}</p>
+  ${q.a.map((a,j)=>`
+   <label class="option">
+    <input type="radio" name="q${i}" value="${j}">
+    ${String.fromCharCode(65+j)}. ${a}
+   </label>
+  `).join("")}
+ </div>
+ `).join("");
 
-   btn.disabled = false;
-   btn.textContent = "🎁 PARTICIPER AU TIRAGE";
+ window.scrollTo(0,0);
+}
+
+async function finishQuiz(){
+ if(busy) return;
+
+ if(Date.now() >= deadline.getTime()){
+  document.getElementById("message").textContent =
+  "Les inscriptions sont clôturées.";
+  return;
+ }
+
+ const answers = [];
+
+ for(let i=0;i<10;i++){
+  const selected =
+  document.querySelector(`input[name="q${i}"]:checked`);
+
+  if(!selected){
+   alert("Réponds à toutes les questions avant de valider.");
    return;
   }
 
-  form.reset();
+  answers.push(Number(selected.value));
+ }
 
-  msg.textContent =
-  "🎉 Bravo ! Ta participation est enregistrée. Bonne chance et joyeux Noël ! ❤️";
+ busy = true;
 
-  btn.textContent = "Participation enregistrée";
+ const btn = document.getElementById("finishBtn");
+ const msg = document.getElementById("message");
+
+ btn.disabled = true;
+ btn.textContent = "CORRECTION EN COURS...";
+
+ try{
+  const {data,error} = await db.rpc(
+   "valider_quiz_noel",
+   {
+    p_nom: participantNom,
+    p_whatsapp: participantWhatsapp,
+    p_answers: answers
+   }
+  );
+
+  if(error) throw error;
+
+  document.getElementById("quizSection").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  document.getElementById("score").innerHTML =
+  `<h1>${data.score}/10</h1>` +
+  (data.eligible
+   ? "<p>🎉 Félicitations ! Tu es admissible au tirage de 2 Go !</p>"
+   : "<p>Merci pour ta participation. Tu n'as malheureusement pas atteint 7/10.</p>");
+
+  msg.textContent = "Ta participation a été enregistrée. ❤️";
 
  }catch(error){
+  console.error(error);
+
   msg.textContent =
-  "Problème de connexion. Réessaie.";
+  error.message?.includes("déjà participé")
+  ? "Ce numéro a déjà participé."
+  : error.message?.includes("clôturées")
+  ? "Les inscriptions sont clôturées."
+  : "Une erreur est survenue. Vérifie ta connexion et réessaie.";
+
   btn.disabled = false;
-  btn.textContent = "🎁 PARTICIPER AU TIRAGE";
+  btn.textContent = "VALIDER MES RÉPONSES";
+  busy = false;
+  return;
  }
-});
+
+ busy = false;
+}
+
+async function loadWinner(){
+ try{
+  const {data,error} = await db
+   .from("noel_resultat_public")
+   .select("nom,date_tirage")
+   .maybeSingle();
+
+  if(error) throw error;
+
+  if(data){
+   document.getElementById("winner").innerHTML =
+   `<h1>🏆 ${escapeHTML(data.nom)} 🏆</h1>
+    <p>Félicitations à notre gagnant ! ❤️</p>`;
+  }
+ }catch(error){
+  console.error("Résultat indisponible",error);
+ }
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+loadWinner();
+setInterval(loadWinner,15000);
 </script>
 
 </body>
