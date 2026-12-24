@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LA CHANCE DE NOËL | CULTIVONS L'AMOUR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -28,7 +29,7 @@ main{
 h1{color:#ffdc82;font-size:27px}
 h2{color:#ffe18a}
 .subtitle{line-height:1.6}
-.prize{font-size:32px;color:#ffe18a;font-weight:bold}
+.prize{font-size:27px;color:#ffe18a;font-weight:bold}
 .gift{font-size:65px;margin:12px}
 input{
  width:100%;padding:15px;margin:9px 0;
@@ -57,19 +58,25 @@ hr{border:1px solid #ffffff30;margin:22px 0}
 .hidden{display:none}
 #countdown{font-size:23px;color:#ffe18a;font-weight:bold}
 #result{line-height:1.8}
+.winner-card{
+ background:#ffffff15;
+ border:1px solid #d9b65a;
+ border-radius:14px;
+ padding:15px;margin:13px 0;
+}
+.winner-card h3{color:#ffe18a;margin:5px}
+.winner-name{font-size:21px;font-weight:bold;margin:10px 0}
+.winner-prize{font-size:25px;color:#ffe18a;font-weight:bold}
 </style>
 </head>
-<body>
 
+<body>
 <main>
 
 <div class="tree">🎄✨🎄</div>
-
 <div class="brand">CULTIVONS L'AMOUR</div>
 
-<p style="color:#ffe18a;font-weight:bold">
-PRÉSENTE
-</p>
+<p style="color:#ffe18a;font-weight:bold">PRÉSENTE</p>
 
 <h1>🎄 LA CHANCE DE NOËL 🎄</h1>
 
@@ -79,14 +86,21 @@ nos proches et toute la famille ❤️
 </p>
 
 <div class="gift">🎁</div>
-<div class="prize">2 GO INTERNET</div>
-<p>Valables pendant 48 heures !</p>
+
+<div class="prize">
+🥇 2 GO<br>
+🥈 1 GO<br>
+🥉 1 GO
+</div>
+
+<p>Trois gagnants ! Forfaits valables pendant 48 heures.</p>
 
 <hr>
 
 <h2>⏰ COMPTE À REBOURS</h2>
 <div id="countdown">Chargement...</div>
-<p class="small">Tirage le 25 décembre 2026 à 12h00</p>
+<p class="small">Clôture des participations le 25 décembre 2026 à 12h00.</p>
+<p class="small">Annonce des trois gagnants à 19h00, heure de Lubumbashi.</p>
 
 <hr>
 
@@ -130,21 +144,32 @@ VALIDER MES RÉPONSES
 
 <section>
 <hr>
-<h2>🏆 NOTRE GAGNANT</h2>
+<h2>🏆 NOS TROIS GAGNANTS</h2>
+
 <div id="winner">
-<p class="small">Le nom du gagnant sera affiché après le tirage.</p>
+<p class="small">
+Les trois gagnants seront affichés ici après le tirage de 19h00.
+Bonne chance à tous ! ❤️
+</p>
 </div>
 </section>
 
 <hr>
 
 <p class="small">
-🎁 Un seul gagnant sera choisi au hasard parmi
+🎁 Trois gagnants seront choisis au hasard parmi
 les participants ayant obtenu au moins 7/10.
 </p>
 
 <p class="small">
-📅 Tirage : 25 décembre 2026 à 12h00.
+🥇 1er prix : 2 Go internet
+<br>🥈 2e prix : 1 Go internet
+<br>🥉 3e prix : 1 Go internet
+</p>
+
+<p class="small">
+📅 Clôture : 25 décembre 2026 à 12h00.
+<br>🏆 Tirage et annonce : 25 décembre à 19h00.
 <br>📍 Heure de Lubumbashi.
 </p>
 
@@ -221,7 +246,7 @@ function updateCountdown(){
  const el = document.getElementById("countdown");
 
  if(diff <= 0){
-  el.textContent = "🎄 LE MOMENT DU TIRAGE EST ARRIVÉ !";
+  el.textContent = "🎄 LES PARTICIPATIONS SONT CLÔTURÉES !";
   document.getElementById("startBtn").disabled = true;
   document.getElementById("finishBtn").disabled = true;
   document.getElementById("message").textContent =
@@ -327,7 +352,7 @@ async function finishQuiz(){
   document.getElementById("score").innerHTML =
   `<h1>${data.score}/10</h1>` +
   (data.eligible
-   ? "<p>🎉 Félicitations ! Tu es admissible au tirage de 2 Go !</p>"
+   ? "<p>🎉 Félicitations ! Tu es admissible au tirage des trois prix !</p>"
    : "<p>Merci pour ta participation. Tu n'as malheureusement pas atteint 7/10.</p>");
 
   msg.textContent = "Ta participation a été enregistrée. ❤️";
@@ -355,18 +380,33 @@ async function loadWinner(){
  try{
   const {data,error} = await db
    .from("noel_resultat_public")
-   .select("nom,date_tirage")
-   .maybeSingle();
+   .select("rang,nom,prix,date_tirage")
+   .order("rang",{ascending:true});
 
   if(error) throw error;
 
-  if(data){
-   document.getElementById("winner").innerHTML =
-   `<h1>🏆 ${escapeHTML(data.nom)} 🏆</h1>
-    <p>Félicitations à notre gagnant ! ❤️</p>`;
+  const container = document.getElementById("winner");
+
+  if(data && data.length > 0){
+   const medailles = ["🥇","🥈","🥉"];
+
+   container.innerHTML = data.map(g => `
+    <div class="winner-card">
+     <h3>${medailles[g.rang-1] || "🏆"} ${g.rang}e PLACE</h3>
+     <div class="winner-name">${escapeHTML(g.nom)}</div>
+     <div class="winner-prize">${escapeHTML(g.prix)}</div>
+     <p>Félicitations ! ❤️</p>
+    </div>
+   `).join("");
+
+   if(data.length < 3){
+    container.innerHTML +=
+    '<p class="small">Les autres résultats seront affichés ici.</p>';
+   }
   }
+
  }catch(error){
-  console.error("Résultat indisponible",error);
+  console.error("Résultats indisponibles",error);
  }
 }
 
