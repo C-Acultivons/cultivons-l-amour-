@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Chance de Noël | CULTIVONS L'AMOUR</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px 14px;min-height:100vh;
+ font-family:Arial,sans-serif;color:white;text-align:center;
+ background:linear-gradient(145deg,#071c13,#12623a,#071c13);
+}
+main{
+ max-width:440px;margin:15px auto;padding:25px 20px;
+ background:#ffffff12;border:2px solid #d9b65a;
+ border-radius:22px;box-shadow:0 10px 35px #0006;
+}
+.tree{font-size:55px}
+h1{color:#ffdc82;font-size:29px}
+.subtitle{line-height:1.6}
+.prize{font-size:32px;color:#ffe18a;font-weight:bold}
+.gift{font-size:70px;margin:15px}
+input{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid #ddd;border-radius:10px;font-size:16px;
+}
+button{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:#e9bd55;color:#281b05;font-weight:bold;
+ font-size:17px;margin-top:12px;cursor:pointer;
+}
+button:disabled{opacity:.5}
+#message{margin-top:18px;line-height:1.6;font-weight:bold}
+.small{font-size:13px;color:#ddd;line-height:1.6}
+hr{border:1px solid #ffffff30;margin:22px 0}
+</style>
+</head>
+
+<body>
+<main>
+<div class="tree">🎄✨🎄</div>
+
+<h1>LA CHANCE DE NOËL</h1>
+
+<p class="subtitle">
+Une surprise spéciale pour nos amis,
+nos proches et toute la famille ❤️
+</p>
+
+<div class="gift">🎁</div>
+
+<div class="prize">2 GO INTERNET</div>
+<p>Valables pendant 48 heures !</p>
+
+<hr>
+
+<h3>🎅 TENTE TA CHANCE !</h3>
+
+<p>Inscris-toi pour participer au grand tirage de Noël.</p>
+
+<form id="gameForm">
+<input id="nom" type="text"
+placeholder="Ton nom complet" required maxlength="80">
+
+<input id="whatsapp" type="tel"
+placeholder="Ton numéro WhatsApp" required maxlength="20">
+
+<button id="submitBtn" type="submit">
+🎁 PARTICIPER AU TIRAGE
+</button>
+</form>
+
+<div id="message" role="status"></div>
+
+<hr>
+
+<p class="small">
+🏆 Un seul gagnant sera choisi au hasard parmi les participants valides.
+</p>
+
+<p class="small">
+📅 Clôture : 25 décembre 2026 à 10h00.
+<br>📍 Heure de Lubumbashi.
+</p>
+
+<p class="small">
+CULTIVONS L'AMOUR ❤️
+<br>AGISSONS MAINTENANT !
+</p>
+</main>
+
+<script>
+const SUPABASE_URL =
+"https://jxjgojkttdikclpdlxsq.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const form = document.getElementById("gameForm");
+const msg = document.getElementById("message");
+const btn = document.getElementById("submitBtn");
+
+const deadline =
+new Date("2026-12-25T10:00:00+02:00");
+
+form.addEventListener("submit", async function(e){
+ e.preventDefault();
+
+ if(Date.now() >= deadline.getTime()){
+  msg.textContent =
+  "Les inscriptions sont clôturées. Joyeux Noël ! 🎄";
+  btn.disabled = true;
+  return;
+ }
+
+ const nom =
+ document.getElementById("nom").value.trim();
+
+ const whatsapp =
+ document.getElementById("whatsapp").value.trim();
+
+ if(nom.length < 2 || whatsapp.length < 8){
+  msg.textContent = "Vérifie tes informations.";
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "Inscription en cours...";
+
+ try{
+  const {error} = await db
+   .from("noel_participants")
+   .insert([{nom,whatsapp}]);
+
+  if(error){
+   if(error.code === "23505"){
+    msg.textContent =
+    "Ce numéro a déjà participé. Une seule participation est autorisée.";
+   }else{
+    msg.textContent =
+    "Erreur d'inscription. Réessaie plus tard.";
+   }
+
+   btn.disabled = false;
+   btn.textContent = "🎁 PARTICIPER AU TIRAGE";
+   return;
+  }
+
+  form.reset();
+
+  msg.textContent =
+  "🎉 Bravo ! Ta participation est enregistrée. Bonne chance et joyeux Noël ! ❤️";
+
+  btn.textContent = "Participation enregistrée";
+
+ }catch(error){
+  msg.textContent =
+  "Problème de connexion. Réessaie.";
+  btn.disabled = false;
+  btn.textContent = "🎁 PARTICIPER AU TIRAGE";
+ }
+});
+</script>
+
+</body>
+</html>
