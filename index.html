@@ -1,11 +1,13 @@
 
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adhésion - Cultivons l'Amour</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -13,6 +15,7 @@
       margin: 0;
       padding: 20px;
     }
+
     .container {
       max-width: 500px;
       margin: 20px auto;
@@ -21,9 +24,21 @@
       border-radius: 12px;
       box-shadow: 0 2px 12px #0001;
     }
-    h1 { color: #176b3a; text-align: center; }
+
+    h1 {
+      color: #176b3a;
+      text-align: center;
+      font-size: 27px;
+    }
+
     p { line-height: 1.5; }
-    label { display: block; margin-top: 15px; font-weight: bold; }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
     input, select, textarea {
       box-sizing: border-box;
       width: 100%;
@@ -33,6 +48,7 @@
       border-radius: 6px;
       font-size: 16px;
     }
+
     button {
       width: 100%;
       padding: 14px;
@@ -42,18 +58,60 @@
       border: 0;
       border-radius: 6px;
       font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
     }
+
     button:disabled { opacity: .6; }
-    .note { color: #555; font-size: 14px; }
+
+    .note {
+      color: #555;
+      font-size: 14px;
+    }
+
+    #successBox {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #e9f8ee;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #successBox h2 {
+      color: #176b3a;
+    }
+
+    .whatsappBtn {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 16px;
+      margin-top: 18px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 17px;
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
+
     <h1>CULTIVONS L’AMOUR</h1>
+
     <p><strong>Formulaire officiel d’adhésion</strong></p>
-    <p>Bienvenue ! Rejoignez notre initiative humanitaire pour soutenir les orphelins, les veuves et les familles vulnérables.</p>
+
+    <p>
+      Bienvenue ! Rejoignez notre initiative humanitaire
+      pour soutenir les orphelins, les veuves et les familles vulnérables.
+    </p>
 
     <form id="adhesionForm">
+
       <label for="nom_groupe">Nom du groupe ou de la représentation *</label>
       <input id="nom_groupe" required>
 
@@ -89,7 +147,8 @@
       <input id="nom_responsable" required>
 
       <label for="fonction_responsable">Fonction du responsable *</label>
-      <input id="fonction_responsable" placeholder="Ex. : Président, secrétaire..." required>
+      <input id="fonction_responsable"
+        placeholder="Ex. : Président, secrétaire..." required>
 
       <label for="telephone">Numéro de téléphone *</label>
       <input id="telephone" type="tel" required>
@@ -97,17 +156,48 @@
       <label for="email">Adresse e-mail (facultatif)</label>
       <input id="email" type="email">
 
-      <button id="submitBtn" type="submit">Envoyer ma demande</button>
+      <button id="submitBtn" type="submit">
+        ENVOYER MA DEMANDE
+      </button>
+
       <p class="note" id="message" role="status" aria-live="polite">
         Les champs marqués d'un * sont obligatoires.
       </p>
+
     </form>
+
+    <div id="successBox" role="status" aria-live="polite">
+      <h2>Félicitations !</h2>
+
+      <p>
+        Votre demande a été envoyée avec succès.
+        Merci de rejoindre CULTIVONS L’AMOUR.
+      </p>
+
+      <p>
+        Pour poursuivre votre adhésion, cliquez sur
+        le bouton ci-dessous afin de rejoindre notre communauté WhatsApp.
+      </p>
+
+      <a
+        class="whatsappBtn"
+        href="https://chat.whatsapp.com/IwUTeIYFNkNISYCSm6dju2?s=cl&amp;p=a&amp;iam=2"
+        target="_blank"
+        rel="noopener noreferrer">
+        REJOINDRE LE GROUPE WHATSAPP
+      </a>
+    </div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://jxjgojkttdikclpdlxsq.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
+    const SUPABASE_URL =
+      "https://jxjgojkttdikclpdlxsq.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
 
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
@@ -117,6 +207,7 @@
     const form = document.getElementById("adhesionForm");
     const message = document.getElementById("message");
     const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
 
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
@@ -146,14 +237,20 @@
 
         if (error) throw error;
 
-        message.textContent =
-          "Votre demande a été envoyée avec succès ! Merci de rejoindre CULTIVONS L’AMOUR.";
-        form.reset();
+        form.style.display = "none";
+        successBox.style.display = "block";
+
+        successBox.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
       } catch (error) {
         console.error("Erreur d'envoi :", error);
+
         message.textContent =
-          "Échec de l'envoi. Vérifiez votre connexion ou contactez le comité si le problème persiste.";
-      } finally {
+          "Échec de l'envoi. Vérifiez votre connexion ou contactez le comité.";
+
         submitBtn.disabled = false;
       }
     });
