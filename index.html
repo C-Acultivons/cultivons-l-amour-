@@ -1,260 +1,262 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adhésion - Cultivons l'Amour</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>Adhésion | CULTIVONS L’AMOUR</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f7f3;
-      margin: 0;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 500px;
-      margin: 20px auto;
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px #0001;
-    }
-
-    h1 {
-      color: #176b3a;
-      text-align: center;
-      font-size: 27px;
-    }
-
-    p { line-height: 1.5; }
-
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-
-    input, select, textarea {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 12px;
-      margin-top: 6px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 20px;
-      background: #176b3a;
-      color: white;
-      border: 0;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled { opacity: .6; }
-
-    .note {
-      color: #555;
-      font-size: 14px;
-    }
-
-    #successBox {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      background: #e9f8ee;
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    #successBox h2 {
-      color: #176b3a;
-    }
-
-    .whatsappBtn {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      padding: 16px;
-      margin-top: 18px;
-      background: #25D366;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 17px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#edf5ef;
+  color:#24352a;
+}
+.container{
+  max-width:520px;
+  margin:20px auto;
+  padding:25px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 5px 25px #0001;
+}
+.header{
+  text-align:center;
+  padding:15px 5px;
+}
+.header h1{
+  color:#176b3a;
+  font-size:29px;
+  margin:5px 0;
+}
+.header p{color:#647568}
+hr{border:0;border-top:1px solid #e5eee7}
+label{
+  display:block;
+  margin-top:17px;
+  font-weight:bold;
+  font-size:14px;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:1px solid #ccd8cf;
+  border-radius:8px;
+  font-size:16px;
+  background:#fff;
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #8bc99f;
+  border-color:#176b3a;
+}
+button,.whatsappBtn{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:0;
+  border-radius:9px;
+  background:#176b3a;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+button:disabled{opacity:.6}
+.note{
+  color:#68766b;
+  font-size:13px;
+  line-height:1.5;
+}
+#message{
+  margin-top:14px;
+  text-align:center;
+}
+#successBox{
+  display:none;
+  margin-top:20px;
+  padding:22px;
+  background:#e9f8ee;
+  border-radius:12px;
+  text-align:center;
+}
+#successBox h2{color:#176b3a}
+.whatsappBtn{background:#25D366}
+.footer{
+  margin-top:25px;
+  text-align:center;
+  color:#829087;
+  font-size:12px;
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
+<div class="container">
 
+  <div class="header">
     <h1>CULTIVONS L’AMOUR</h1>
-
-    <p><strong>Formulaire officiel d’adhésion</strong></p>
-
-    <p>
-      Bienvenue ! Rejoignez notre initiative humanitaire
-      pour soutenir les orphelins, les veuves et les familles vulnérables.
-    </p>
-
-    <form id="adhesionForm">
-
-      <label for="nom_groupe">Nom du groupe ou de la représentation *</label>
-      <input id="nom_groupe" required>
-
-      <label for="province">Province *</label>
-      <input id="province" required>
-
-      <label for="ville">Ville *</label>
-      <input id="ville" required>
-
-      <label for="commune">Commune (facultatif)</label>
-      <input id="commune">
-
-      <label for="adresse">Adresse (facultatif)</label>
-      <input id="adresse">
-
-      <label for="domaine">Domaine d'action *</label>
-      <select id="domaine" required>
-        <option value="">Choisir un domaine</option>
-        <option value="Humanitaire">Aide humanitaire</option>
-        <option value="Orphelins">Protection des orphelins</option>
-        <option value="Veuves">Soutien aux veuves</option>
-        <option value="Familles vulnérables">Aide aux familles vulnérables</option>
-        <option value="Autre">Autre</option>
-      </select>
-
-      <label for="objectifs">Objectifs du groupe *</label>
-      <textarea id="objectifs" rows="3" required></textarea>
-
-      <label for="activites">Activités prévues (facultatif)</label>
-      <textarea id="activites" rows="3"></textarea>
-
-      <label for="nom_responsable">Nom complet du responsable *</label>
-      <input id="nom_responsable" required>
-
-      <label for="fonction_responsable">Fonction du responsable *</label>
-      <input id="fonction_responsable"
-        placeholder="Ex. : Président, secrétaire..." required>
-
-      <label for="telephone">Numéro de téléphone *</label>
-      <input id="telephone" type="tel" required>
-
-      <label for="email">Adresse e-mail (facultatif)</label>
-      <input id="email" type="email">
-
-      <button id="submitBtn" type="submit">
-        ENVOYER MA DEMANDE
-      </button>
-
-      <p class="note" id="message" role="status" aria-live="polite">
-        Les champs marqués d'un * sont obligatoires.
-      </p>
-
-    </form>
-
-    <div id="successBox" role="status" aria-live="polite">
-      <h2>Félicitations !</h2>
-
-      <p>
-        Votre demande a été envoyée avec succès.
-        Merci de rejoindre CULTIVONS L’AMOUR.
-      </p>
-
-      <p>
-        Pour poursuivre votre adhésion, cliquez sur
-        le bouton ci-dessous afin de rejoindre notre communauté WhatsApp.
-      </p>
-
-      <a
-        class="whatsappBtn"
-        href="href="https://chat.whatsapp.com/LxFHaO6xy7HKLxKVIlfzxO?s=cl&amp;p=a&amp;iam=2"
-        target="_blank"
-        rel="noopener noreferrer">
-        REJOINDRE LE GROUPE WHATSAPP
-      </a>
-    </div>
-
+    <p>Ensemble, agissons pour les personnes vulnérables.</p>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <hr>
 
-  <script>
-    const SUPABASE_URL =
-      "https://jxjgojkttdikclpdlxsq.supabase.co";
+  <h3>Formulaire officiel d’adhésion</h3>
+  <p>
+    Bienvenue dans notre initiative humanitaire.
+    Remplissez correctement les informations de votre groupe
+    ou de votre représentation.
+  </p>
 
-    const SUPABASE_KEY =
-      "sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
+  <form id="adhesionForm">
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+    <label>Nom du groupe ou de la représentation *</label>
+    <input id="nom_groupe" required>
 
-    const form = document.getElementById("adhesionForm");
-    const message = document.getElementById("message");
-    const submitBtn = document.getElementById("submitBtn");
-    const successBox = document.getElementById("successBox");
+    <label>Province *</label>
+    <input id="province" required>
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
+    <label>Ville *</label>
+    <input id="ville" required>
 
-      submitBtn.disabled = true;
-      message.textContent = "Envoi de votre demande en cours...";
+    <label>Commune</label>
+    <input id="commune">
 
-      const data = {
-        nom_groupe: document.getElementById("nom_groupe").value.trim(),
-        province: document.getElementById("province").value.trim(),
-        ville: document.getElementById("ville").value.trim(),
-        commune: document.getElementById("commune").value.trim() || null,
-        adresse: document.getElementById("adresse").value.trim() || null,
-        domaine: document.getElementById("domaine").value,
-        objectifs: document.getElementById("objectifs").value.trim(),
-        activites: document.getElementById("activites").value.trim() || null,
-        nom_responsable: document.getElementById("nom_responsable").value.trim(),
-        fonction_responsable: document.getElementById("fonction_responsable").value.trim(),
-        telephone: document.getElementById("telephone").value.trim(),
-        email: document.getElementById("email").value.trim() || null
-      };
+    <label>Adresse</label>
+    <input id="adresse">
 
-      try {
-        const { error } = await supabaseClient
-          .from("adhesions")
-          .insert([data]);
+    <label>Domaine d'action *</label>
+    <select id="domaine" required>
+      <option value="">Choisir un domaine</option>
+      <option value="Humanitaire">Aide humanitaire</option>
+      <option value="Orphelins">Protection des orphelins</option>
+      <option value="Veuves">Soutien aux veuves</option>
+      <option value="Familles vulnérables">Aide aux familles vulnérables</option>
+      <option value="Autre">Autre</option>
+    </select>
 
-        if (error) throw error;
+    <label>Objectifs du groupe *</label>
+    <textarea id="objectifs" rows="3" required></textarea>
 
-        form.style.display = "none";
-        successBox.style.display = "block";
+    <label>Activités prévues</label>
+    <textarea id="activites" rows="3"></textarea>
 
-        successBox.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
+    <label>Nom complet du responsable *</label>
+    <input id="nom_responsable" required>
 
-      } catch (error) {
-        console.error("Erreur d'envoi :", error);
+    <label>Fonction du responsable *</label>
+    <input id="fonction_responsable"
+      placeholder="Ex. : Président, secrétaire..." required>
 
-        message.textContent =
-          "Échec de l'envoi. Vérifiez votre connexion ou contactez le comité.";
+    <label>Numéro de téléphone *</label>
+    <input id="telephone" type="tel" required>
 
-        submitBtn.disabled = false;
-      }
+    <label>Adresse e-mail</label>
+    <input id="email" type="email">
+
+    <button id="submitBtn" type="submit">
+      ENVOYER MA DEMANDE
+    </button>
+
+    <p class="note" id="message" role="status" aria-live="polite">
+      * Champs obligatoires. Toute demande sera examinée par le comité.
+    </p>
+
+  </form>
+
+  <div id="successBox">
+    <h2>Demande envoyée avec succès !</h2>
+    <p>
+      Merci de votre intérêt pour CULTIVONS L’AMOUR.
+      Votre demande sera examinée par le comité.
+    </p>
+    <p>
+      Vous pouvez maintenant accéder à notre communauté WhatsApp.
+      Votre admission définitive reste soumise à validation.
+    </p>
+
+    <a class="whatsappBtn"
+       href="https://chat.whatsapp.com/LxFHaO6xy7HKLxKVIlfzxO?s=cl&amp;p=a&amp;iam=2"
+       target="_blank"
+       rel="noopener noreferrer">
+       REJOINDRE LE GROUPE WHATSAPP
+    </a>
+  </div>
+
+  <div class="footer">
+    CULTIVONS L’AMOUR — Aidez-nous vivants.
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://jxjgojkttdikclpdlxsq.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_RGzT_RkhsFrE_ixCEoL6qw_rd8qPGtF";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("adhesionForm");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+const successBox = document.getElementById("successBox");
+
+form.addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  message.textContent = "Envoi de votre demande en cours...";
+
+  const data = {
+    nom_groupe: document.getElementById("nom_groupe").value.trim(),
+    province: document.getElementById("province").value.trim(),
+    ville: document.getElementById("ville").value.trim(),
+    commune: document.getElementById("commune").value.trim() || null,
+    adresse: document.getElementById("adresse").value.trim() || null,
+    domaine: document.getElementById("domaine").value,
+    objectifs: document.getElementById("objectifs").value.trim(),
+    activites: document.getElementById("activites").value.trim() || null,
+    nom_responsable: document.getElementById("nom_responsable").value.trim(),
+    fonction_responsable: document.getElementById("fonction_responsable").value.trim(),
+    telephone: document.getElementById("telephone").value.trim(),
+    email: document.getElementById("email").value.trim() || null
+  };
+
+  try {
+    const {error} = await supabaseClient
+      .from("adhesions")
+      .insert([data]);
+
+    if(error) throw error;
+
+    form.style.display = "none";
+    successBox.style.display = "block";
+    successBox.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
     });
-  </script>
+
+  } catch(error) {
+    console.error("Erreur:", error);
+    message.textContent =
+      "Échec de l'envoi. Vérifiez votre connexion ou contactez le comité.";
+    submitBtn.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
